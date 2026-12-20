@@ -3,390 +3,404 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Island Run: Puerto Rico, Dominica, St. Lucia, Barbados</title>
-<meta name="claude:search" content="A solo Caribbean trip planner for Dec 18 to 28: Puerto Rico, Dominica, St. Lucia and Barbados. It has a route map, every flight leg, a day-by-day plan, real stays, gyms, food, a budget and a packing checklist. Dark, masculine style in deep ocean teal, sand and gold, with photo slots and image prompts, like a personal travel itinerary site.">
+<title>Island Run · Puerto Rico, Dominica, St. Lucia, Barbados</title>
+<meta name="claude:search" content="A personal solo Caribbean trip page for Dec 18 to 28, 2026: Puerto Rico, Dominica, St. Lucia and Barbados. It shows the route on an animated map, boarding-pass style flights, a day-by-day scroller, where to stay, gyms, food and a budget breakdown. Dark ocean-teal travel poster look with gold and jungle green, giant condensed type and passport-stamp details.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0e252b;--bg2:#12323a;--card:#163a43;--line:#24525c;--ink:#F5E6D3;--muted:#a9c2c4;--sea:#1A4A56;--coral:#E8766A;--sun:#D4A853;--palm:#7BB98A;--hd:'Anton',Impact,'Arial Narrow',sans-serif;--tx:'Archivo',system-ui,sans-serif}
-
+:root{color-scheme:dark;--bg:#0b2026;--bg2:#0f2d35;--card:#133841;--line:#24525c;--ink:#F5E6D3;--muted:#9fb9bb;--gold:#D4A853;--sea:#2B6E7E;--palm:#7BB98A;--coral:#E8766A;--pr:#D4A853;--dm:#7BB98A;--lc:#6BB5C4;--bb:#E8766A;--hd:'Anton',Impact,'Arial Narrow',sans-serif;--tx:'Archivo',system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--tx);overflow-x:clip}
-h1,h2,h3{font-family:var(--hd);font-weight:400;line-height:1.05;margin:0 0 .4em;letter-spacing:.01em}
-h2{font-size:clamp(32px,5vw,48px)}h3{font-size:22px}
-a{color:var(--sun)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+h1,h2,h3{font-family:var(--hd);font-weight:400;line-height:1.02;margin:0}
 .wrap{max-width:1240px;margin:0 auto;padding:0 18px}
-section{padding:56px 0}
-.lede{color:var(--muted);max-width:68ch}
-.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:18px}
-.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
-.tag{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:4px;background:var(--bg2);color:var(--ink);margin:0 6px 6px 0}
-.warn{border-left:4px solid var(--coral);background:var(--bg2);padding:12px 14px;border-radius:8px;margin-top:16px}
-.est{font-size:13px;color:var(--muted)}
-figure.ph{margin:0 0 12px;border-radius:6px;overflow:hidden;background:#0b2026;border:1px dashed #3d6f78;aspect-ratio:16/9;position:relative}
-figure.ph.wide{aspect-ratio:21/9}figure.ph.tall{aspect-ratio:4/5}
+section{padding:72px 0;position:relative}
+.lede{color:var(--muted);max-width:62ch;font-size:17px}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:4px 10px;border-radius:3px;background:rgba(255,255,255,.07);color:var(--ink);margin:0 6px 6px 0}
+.sh{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.sh h2{font-size:clamp(40px,7vw,84px)}
+.sh span{color:var(--gold);font-weight:700}
+figure.ph{margin:0;overflow:hidden;background:#081a1f;border:1px dashed #36656e;position:relative;aspect-ratio:16/9;border-radius:4px}
+figure.ph.wide{aspect-ratio:21/9}
 figure.ph img{width:100%;height:100%;object-fit:cover;display:block}
 figure.ph:has(img){border:0}
-.phx{position:absolute;inset:0;padding:14px;display:flex;flex-direction:column;gap:8px;overflow:auto;font-size:13px;color:#a9c2c4}
-.phx b{color:#D4A853;font-size:14px}.phx p{margin:0;line-height:1.45}
-.cp{align-self:flex-start;font:600 13px var(--tx);background:#D4A853;color:#0e252b;border:0;border-radius:4px;padding:10px 14px;min-height:44px;cursor:pointer}
-.cp:focus-visible{outline:3px solid #F5E6D3}
-pre,.scroll{overflow-x:auto}html{scroll-padding-top:64px;scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--muted)}.stack td:empty{display:none}}
+.phx{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:12px;color:#6f9196;font-size:13px}
+.phx b{display:block;color:var(--gold);font-size:14px;margin-bottom:2px}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
 </style>
-<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 
 <style>
-nav.top{position:sticky;top:0;z-index:20;background:var(--sea);color:#FFF8F0}
-nav.top .scroll{display:flex;gap:4px;padding:8px 18px;max-width:1240px;margin:0 auto}
-nav.top a{color:#FFF8F0;text-decoration:none;font-weight:600;font-size:14px;padding:10px 12px;border-radius:8px;white-space:nowrap;flex:none}
-nav.top a:hover,nav.top a:focus-visible{background:rgba(255,255,255,.12);outline:none}
+nav.top{position:sticky;top:0;z-index:50;background:rgba(11,32,38,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav.top .in{display:flex;gap:2px;overflow-x:auto;padding:6px 12px;max-width:1240px;margin:0 auto;scrollbar-width:none}
+nav.top a{color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;padding:12px 12px;border-radius:4px;white-space:nowrap;flex:none}
+nav.top a:hover,nav.top a:focus-visible{background:rgba(255,255,255,.08);outline:none}
+nav.top a.brand{font-family:var(--hd);font-weight:400;font-size:18px;color:var(--gold);letter-spacing:.02em}
 </style>
-<nav class="top"><div class="scroll">
-<a href="#route">Route</a><a href="#flights">Flights</a><a href="#days">Day by day</a><a href="#pr">Puerto Rico</a><a href="#dom">Dominica</a><a href="#stays">Stays</a><a href="#gyms">Gyms</a><a href="#eat">Food</a><a href="#lucia">St. Lucia</a><a href="#bim">Barbados</a><a href="#budget">Budget</a><a href="#prep">Prep</a>
+<nav class="top"><div class="in">
+<a class="brand" href="#top">IR</a><a href="#route">Route</a><a href="#flights">Flights</a><a href="#days">Day by day</a><a href="#pr">Puerto Rico</a><a href="#dm">Dominica</a><a href="#lc">St. Lucia</a><a href="#bb">Barbados</a><a href="#stays">Stays</a><a href="#gyms">Gyms</a><a href="#eat">Food</a><a href="#budget">Budget</a>
 </div></nav>
 
 <style>
-.hero{background:linear-gradient(135deg,#081a1f 0%,#1A4A56 50%,#2B6E7E 80%,#7a6a3a 100%);color:#FFF8F0;padding:40px 0 48px}
-.hero .wrap{display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
-@media(min-width:900px){.hero .wrap{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:center}}
-.hero h1{font-size:clamp(44px,7vw,76px);color:#fff}
-.hero p{color:#eef7f8;max-width:52ch;font-size:17px}
-.kick{font-weight:700;color:#D4A853;margin-bottom:8px}
-.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:22px}
-.facts div{border-top:2px solid #D4A853;padding-top:8px}
-.facts b{display:block;font-family:var(--hd);font-size:30px;font-weight:400;color:#fff}
-.facts span{font-size:13px;color:#e6f2f3}
-.map{width:100%;height:auto;display:block;border-radius:16px;background:#1A4A56}
-.photo{margin-top:14px;border:2px dashed #F4A59A;border-radius:14px;min-height:120px;display:grid;place-items:center;color:#d7ecef;font-size:14px;overflow:hidden;text-align:center;padding:8px}
-.photo img{width:100%;display:block;border-radius:10px}
+.hero{min-height:calc(100svh - 52px);display:grid;align-items:end;padding:40px 0 34px;background:radial-gradient(120% 80% at 85% 10%,#1f5a66 0%,transparent 60%),radial-gradient(90% 70% at 0% 100%,#173d2a 0%,transparent 55%),var(--bg);overflow:hidden}
+.hero .wrap{display:grid;gap:28px;grid-template-columns:minmax(0,1fr);position:relative;width:100%}
+@media(min-width:900px){.hero .wrap{grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:end}}
+.kick{font-weight:700;color:var(--gold);margin-bottom:14px;font-size:15px}
+.mega{font-size:clamp(76px,15vw,200px);line-height:.86;letter-spacing:-.01em}
+.mega .o{color:transparent;-webkit-text-stroke:2px var(--ink)}
+.mega .g{color:var(--gold)}
+.hero p{max-width:46ch;font-size:18px;color:#d7e3e1;margin:22px 0 0}
+.poster{position:relative}
+.poster figure.ph{aspect-ratio:4/5}
+.stamp{position:absolute;right:-14px;top:-26px;width:150px;height:150px;transform:rotate(-14deg);color:var(--coral);opacity:.92;animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(346deg)}}
+.stamp text{font:700 12.5px var(--tx);letter-spacing:.22em;fill:currentColor}
+.ribbon{margin-top:30px;display:flex;height:54px;border-radius:4px;overflow:hidden}
+.ribbon div{display:flex;flex-direction:column;justify-content:center;padding:0 10px;color:#0b2026;font-weight:800;font-size:13px;line-height:1.15;white-space:nowrap;overflow:hidden}
+.ribbon small{font-weight:600;opacity:.8}
+.ribbon .s{display:none}@media(max-width:520px){.ribbon .l{display:none}.ribbon .s{display:inline}}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+.facts b{display:block;font-family:var(--hd);font-weight:400;font-size:clamp(32px,4.5vw,52px);line-height:1}
+.facts span{font-size:13px;color:var(--muted)}
 </style>
-<header class="hero" id="route">
+<header class="hero" id="top">
 <div class="wrap">
  <div>
-  <div class="kick">Marlon's solo run · Dec 18–28, 2026</div>
-  <h1>Island Run: Puerto Rico, Dominica, St. Lucia, Barbados</h1>
-  <p>Three days in Puerto Rico (forts, Pork Highway, rainforest, glowing water), three in Dominica (Boiling Lake, gorges, waterfalls), then Christmas in St. Lucia and Boxing Day in Barbados with family. No Miami.</p>
+  <div class="kick">Marlon · first solo trip · Dec 18–28, 2026</div>
+  <h1 class="mega">ISLAND<br><span class="o">RUN</span><span class="g">.</span></h1>
+  <p>Puerto Rico for the weekend, Dominica for the volcano, then Christmas in St. Lucia and Boxing Day in Barbados with family.</p>
+  <div class="ribbon" id="ribbon" aria-label="Nights on each island"></div>
   <div class="facts">
    <div><b>11</b><span>days</span></div>
    <div><b>4</b><span>islands</span></div>
-   <div><b>7</b><span>flights</span></div>
-   <div><b id="heroTotal">—</b><span>est. total</span></div>
+   <div><b>6</b><span>flights</span></div>
+   <div><b id="heroTotal">—</b><span>all-in</span></div>
   </div>
  </div>
- <div>
-  <svg class="map" viewBox="0 0 640 420" role="img" aria-label="Route map: Dallas to San Juan, Tortola, Dominica, St. Lucia, Barbados, then home to Dallas via Charlotte">
-   <rect width="640" height="420" fill="#0b2026"/><g stroke="#1A4A56" stroke-width="1"><line x1="0" y1="40" x2="640" y2="40"/><line x1="0" y1="80" x2="640" y2="80"/><line x1="0" y1="120" x2="640" y2="120"/><line x1="0" y1="160" x2="640" y2="160"/><line x1="0" y1="200" x2="640" y2="200"/><line x1="0" y1="240" x2="640" y2="240"/><line x1="0" y1="280" x2="640" y2="280"/><line x1="0" y1="320" x2="640" y2="320"/><line x1="0" y1="360" x2="640" y2="360"/><line x1="0" y1="400" x2="640" y2="400"/><line x1="40" y1="0" x2="40" y2="420"/><line x1="80" y1="0" x2="80" y2="420"/><line x1="120" y1="0" x2="120" y2="420"/><line x1="160" y1="0" x2="160" y2="420"/><line x1="200" y1="0" x2="200" y2="420"/><line x1="240" y1="0" x2="240" y2="420"/><line x1="280" y1="0" x2="280" y2="420"/><line x1="320" y1="0" x2="320" y2="420"/><line x1="360" y1="0" x2="360" y2="420"/><line x1="400" y1="0" x2="400" y2="420"/><line x1="440" y1="0" x2="440" y2="420"/><line x1="480" y1="0" x2="480" y2="420"/><line x1="520" y1="0" x2="520" y2="420"/><line x1="560" y1="0" x2="560" y2="420"/><line x1="600" y1="0" x2="600" y2="420"/></g>
-   <rect x="0" y="0" width="118" height="62" fill="#163a43"/><text x="12" y="28" fill="#F5E6D3" font-size="15" font-weight="700" font-family="Archivo">Dallas</text><text x="12" y="48" fill="#a9c2c4" font-size="12" font-weight="400" font-family="Archivo">DFW · start / end</text>
-   <text x="150" y="22" fill="#a9c2c4" font-size="12" font-weight="400" font-family="Archivo">Charlotte ↑ (home leg)</text>
-   <path d="M130 150 l70 -6 l8 10 l-6 12 l-70 6 l-6 -10z" fill="#4A7C59"/><text x="118" y="136" fill="#F5E6D3" font-size="15" font-weight="700" font-family="Archivo">Puerto Rico</text><text x="128" y="188" fill="#a9c2c4" font-size="12" font-weight="400" font-family="Archivo">Dec 18–21</text>
-   <path d="M262 140 q10 -4 14 2 q-6 6 -14 -2z" fill="#4A7C59"/><text x="250" y="128" fill="#a9c2c4" font-size="12" font-weight="400" font-family="Archivo">Tortola · connect</text>
-   <path d="M452 196 q10 -16 14 0 q4 22 -6 30 q-12 -8 -8 -30z" fill="#4A7C59"/><text x="478" y="200" fill="#F5E6D3" font-size="15" font-weight="700" font-family="Archivo">Dominica</text><text x="478" y="216" fill="#a9c2c4" font-size="12" font-weight="400" font-family="Archivo">Dec 21–24</text>
-   <path d="M468 300 q8 -14 12 0 q2 16 -6 22 q-8 -6 -6 -22z" fill="#4A7C59"/><text x="380" y="318" fill="#F5E6D3" font-size="15" font-weight="700" font-family="Archivo">St. Lucia</text><text x="380" y="334" fill="#a9c2c4" font-size="12" font-weight="400" font-family="Archivo">Dec 24–26</text>
-   <path d="M576 336 q10 2 8 14 q-8 6 -12 -4z" fill="#4A7C59"/><text x="540" y="326" fill="#F5E6D3" font-size="15" font-weight="700" font-family="Archivo">Barbados</text><text x="548" y="372" fill="#a9c2c4" font-size="12" font-weight="400" font-family="Archivo">Dec 26–28</text>
-   <path d="M118 40 Q150 90 166 148" fill="none" stroke="#D4A853" stroke-width="3"/>
-   <path d="M200 150 Q236 130 264 142" fill="none" stroke="#D4A853" stroke-width="3"/>
-   <path d="M276 142 Q380 140 456 200" fill="none" stroke="#D4A853" stroke-width="3"/>
-   <path d="M460 228 Q472 266 472 300" fill="none" stroke="#D4A853" stroke-width="3"/>
-   <path d="M482 306 Q530 300 576 338" fill="none" stroke="#D4A853" stroke-width="3"/>
-   <path d="M584 334 Q520 120 210 6" fill="none" stroke="#7BB98A" stroke-width="2" stroke-dasharray="3 6"/>
-   <path d="M180 4 Q150 12 118 26" fill="none" stroke="#7BB98A" stroke-width="2" stroke-dasharray="3 6"/>
-   <text x="500" y="120" fill="#7BB98A" font-size="12" font-weight="400" font-family="Archivo">home via Charlotte</text>
-  </svg>
-  <figure class="ph tall" data-src="photo.jpg" style="margin-top:14px;aspect-ratio:16/10"></figure>
+ <div class="poster">
+  <figure class="ph" data-src="photo.jpg"></figure>
+  <svg class="stamp" viewBox="0 0 150 150" aria-hidden="true"><defs><path id="c" d="M75 75 m-58 0 a58 58 0 1 1 116 0 a58 58 0 1 1 -116 0"/></defs><circle cx="75" cy="75" r="70" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="75" cy="75" r="44" fill="none" stroke="currentColor" stroke-width="1.5"/><text><textPath href="#c">SJU · DOM · SLU · BGI · DEC 2026 ·</textPath></text><text x="75" y="83" text-anchor="middle" style="font:400 26px Anton,Impact,sans-serif;letter-spacing:0">SOLO</text></svg>
  </div>
 </div>
 </header>
 
 <style>
-.legs{display:grid;gap:12px}
-details.leg{background:var(--card);border:1px solid var(--line);border-radius:14px}
-details.leg summary{cursor:pointer;list-style:none;padding:16px 18px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;min-height:44px}
-details.leg summary::-webkit-details-marker{display:none}
-details.leg summary:focus-visible{outline:3px solid var(--coral);border-radius:14px}
-.when{font-family:var(--hd);font-size:20px;color:var(--sun);width:4.2em}
-.rt{font-weight:700;font-size:18px}
-.rt small{display:block;font-weight:500;color:var(--muted);font-size:14px}
-.price{font-family:var(--hd);font-size:22px}
-.leg .body{padding:0 18px 18px;border-top:1px solid var(--line)}
-.leg .body ul{margin:12px 0 0;padding-left:18px}
+#route{background:var(--bg2)}
+.mapbox{background:#081a1f;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.map{width:100%;height:auto;display:block}
+.leg{fill:none;stroke-width:3;stroke-linecap:round;stroke-dasharray:var(--l);stroke-dashoffset:var(--l);transition:stroke-dashoffset 1.6s ease}
+.mapbox.in .leg{stroke-dashoffset:0}
+.mapbox.in .leg:nth-of-type(2){transition-delay:.5s}.mapbox.in .leg:nth-of-type(3){transition-delay:1s}.mapbox.in .leg:nth-of-type(4){transition-delay:1.5s}.mapbox.in .leg:nth-of-type(5){transition-delay:2s}
+.pin{fill:var(--gold)}
+.lbl{font:700 15px var(--tx);fill:var(--ink)}.sub{font:500 12px var(--tx);fill:var(--muted)}
+.code{font:400 13px Anton,Impact,sans-serif;fill:var(--gold);letter-spacing:.06em}
+@media (prefers-reduced-motion:reduce){.leg{stroke-dashoffset:0}}
+</style>
+<section id="route"><div class="wrap">
+ <div class="sh"><h2>The route</h2><span>Dallas → San Juan → Dominica → St. Lucia → Barbados → Dallas</span></div>
+ <div class="mapbox rv" id="mapbox">
+ <svg class="map" viewBox="0 0 900 470" role="img" aria-label="Route map: Dallas to San Juan, Dominica, St. Lucia, Barbados, then home to Dallas through Charlotte">
+  <g stroke="#173c45" stroke-width="1" id="grid"></g>
+  <g fill="#1d4a37">
+   <path d="M232 168 l92 -8 l10 12 l-8 16 l-92 8 l-8 -14z"/>
+   <path d="M640 210 q14 -22 20 0 q6 30 -8 42 q-16 -10 -12 -42z"/>
+   <path d="M664 318 q10 -18 16 0 q3 22 -8 30 q-11 -8 -8 -30z"/>
+   <path d="M800 352 q14 3 11 20 q-11 8 -17 -6z"/>
+  </g>
+  <rect x="0" y="0" width="150" height="74" fill="#133841"/>
+  <text x="16" y="32" class="lbl">Dallas</text><text x="16" y="54" class="code">DFW</text>
+  <text x="214" y="150" class="lbl">Puerto Rico</text><text x="214" y="214" class="sub">Dec 18–20</text><text x="330" y="150" class="code">SJU</text>
+  <text x="676" y="214" class="lbl">Dominica</text><text x="676" y="232" class="sub">Dec 20–22</text><text x="676" y="252" class="code">DOM</text>
+  <text x="560" y="330" class="lbl">St. Lucia</text><text x="560" y="348" class="sub">Dec 22–26</text><text x="560" y="368" class="code">SLU</text>
+  <text x="760" y="338" class="lbl">Barbados</text><text x="768" y="398" class="sub">Dec 26–28</text><text x="828" y="374" class="code">BGI</text>
+  <text x="360" y="22" class="sub">Charlotte (CLT) ↑</text>
+  <path class="leg" stroke="#D4A853" d="M150 46 Q230 70 280 166"/>
+  <path class="leg" stroke="#D4A853" d="M330 170 Q500 150 642 222"/>
+  <path class="leg" stroke="#7BB98A" d="M652 254 Q676 286 672 316"/>
+  <path class="leg" stroke="#6BB5C4" d="M682 332 Q744 322 800 360"/>
+  <path fill="none" stroke-width="2.5" stroke="#E8766A" stroke-dasharray="4 8" d="M806 350 Q700 90 420 18 Q260 4 150 40"/>
+  <circle class="pin" cx="150" cy="46" r="5"/><circle class="pin" cx="282" cy="170" r="5"/><circle class="pin" cx="648" cy="230" r="5"/><circle class="pin" cx="672" cy="322" r="5"/><circle class="pin" cx="804" cy="360" r="5"/>
+ </svg>
+ </div>
+ <figure class="ph wide rv" data-src="route-map.png" style="margin-top:18px"></figure>
+</div></section>
+
+<style>
+.passes{display:grid;gap:16px}
+.pass{display:grid;grid-template-columns:minmax(0,1fr) auto;background:var(--ink);color:#0b2026;border-radius:8px;position:relative;overflow:hidden}
+.pass .m{padding:18px 22px;display:grid;gap:6px}
+.pass .r{padding:18px 22px;border-left:2px dashed #b9a98f;display:flex;flex-direction:column;justify-content:center;align-items:flex-end;min-width:128px;background:#efe0c6}
+.pass .r{position:relative}.pass .r::before,.pass .r::after{content:"";position:absolute;width:22px;height:22px;border-radius:50%;background:var(--bg);left:-12px}
+.pass .r::before{top:-11px}.pass .r::after{bottom:-11px}
+.pass .row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.pass .ap{font-family:var(--hd);font-size:clamp(38px,6vw,58px);line-height:.9}
+.pass .ar{flex:1;min-width:40px;height:2px;background:#0b2026;position:relative;max-width:180px}
+.pass .ar::after{content:"✈";position:absolute;right:-4px;top:-12px;font-size:16px}
+.pass .who{font-weight:800;font-size:14px}
+.pass .t{font-size:14px;color:#3e5155}
+.pass .note{font-size:13.5px;color:#3e5155;margin-top:2px}
+.pass .d{font-family:var(--hd);font-size:26px;line-height:1}
+.pass .pr{font-family:var(--hd);font-size:30px;color:#9a6b00}
+.pass .pl{font-size:12px;color:#5e6d70;font-weight:700}
+.pass .c1{color:var(--accent)}
+@media(max-width:560px){.pass{grid-template-columns:1fr}.pass .r{border-left:0;border-top:2px dashed #b9a98f;flex-direction:row;justify-content:space-between;align-items:center}.pass .r::before,.pass .r::after{display:none}}
 </style>
 <section id="flights"><div class="wrap">
- <h2>Flights</h2>
- <figure class="ph wide" data-src="route-map.png"></figure>
- <p class="lede">Texas → Puerto Rico → Dominica → St. Lucia → Barbados → Texas, with no Miami. The island legs are interCaribbean turboprops; the trip home connects in Charlotte. Holiday schedules shift, so treat exact minutes as close.</p>
- <div class="legs" id="legs"></div>
- <p class="est">Fares are estimates based on published fare ranges for these routes, not live quotes.</p>
+ <div class="sh"><h2>Flights</h2><span>6 flights · ~$1,440</span></div>
+ <div class="passes" id="passes"></div>
 </div></section>
 
 <style>
 #days{background:var(--bg2)}
-.daytabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
-.daytabs button{flex:none;scroll-snap-align:start;font:600 14px var(--tx);background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 14px;min-height:44px;cursor:pointer}
-.daytabs button[aria-selected=true]{background:var(--sun);border-color:var(--sun);color:#0e252b}
-.daytabs button:focus-visible{outline:3px solid var(--sun)}
-.dayview{margin-top:16px}
-.dayview h3{font-size:30px}
-.where{font-weight:600;color:var(--palm);margin-bottom:10px}
-.stops{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.stops li{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
-.stops b{color:var(--sun);font-size:14px}
-.stops span{display:block}
-.stops em{font-style:normal;color:var(--muted);font-size:14px}
+.dhead{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.dnav{display:flex;gap:8px}
+.dnav button{font:700 20px var(--tx);width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.dnav button:focus-visible{outline:3px solid var(--gold)}
+.strip{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(280px,340px);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-color:var(--line) transparent}
+.day{scroll-snap-align:start;background:var(--card);border-radius:6px;padding:20px;border-top:5px solid var(--c);display:flex;flex-direction:column;gap:12px}
+.day .dn{display:flex;justify-content:space-between;align-items:baseline}
+.day .dn b{font-family:var(--hd);font-weight:400;font-size:44px;line-height:1}
+.day .dn span{font-weight:700;color:var(--c);font-size:13px;text-align:right}
+.day h3{font-size:22px}
+.day ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.day li{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:10px;font-size:14.5px}
+.day li i{font-style:normal;color:var(--gold);font-weight:700;font-size:13px}
 </style>
 <section id="days"><div class="wrap">
- <h2>Day by day</h2>
- <div class="daytabs" role="tablist" id="tabs"></div>
- <div class="dayview" id="dayview" role="tabpanel"></div>
+ <div class="dhead"><div class="sh" style="margin:0"><h2>Day by day</h2></div><div class="dnav"><button id="prev" aria-label="Previous day">←</button><button id="next" aria-label="Next day">→</button></div></div>
+ <div class="strip" id="strip" tabindex="0" aria-label="Days of the trip"></div>
 </div></section>
 
 <style>
-.band{background:linear-gradient(135deg,#0b2026,#1A4A56);color:#FFF8F0;padding:44px 0}
-.band h2{color:#fff}.band p{color:#e6f2f3;max-width:70ch}
-.band .tag{background:#1A4A56;color:#FFF8F0}
+.isl{padding:90px 0;overflow:hidden}
+.isl .ghost{position:absolute;right:-2vw;top:10px;font-family:var(--hd);font-size:clamp(110px,22vw,300px);line-height:.8;color:transparent;-webkit-text-stroke:1.5px rgba(245,230,211,.09);pointer-events:none;white-space:nowrap}
+.isl .top{display:grid;gap:26px;grid-template-columns:minmax(0,1fr);position:relative}
+@media(min-width:900px){.isl .top{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center}}
+.isl h2{font-size:clamp(52px,9vw,110px)}
+.isl .dates{font-weight:800;color:var(--c);font-size:18px;margin:6px 0 14px}
+.isl p{color:#d7e3e1;max-width:54ch;margin:0 0 14px}
+.cards{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));margin-top:30px;position:relative}
+.card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:6px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.card figure.ph{margin:-6px -6px 6px}
+.card h3{font-size:24px}
+.card p{margin:0;color:#cfdcda;font-size:15px}
 </style>
-<section class="band" id="pr"><div class="wrap">
- <h2>Puerto Rico, the whole nine yards</h2>
- <p>Three nights in Condado, San Juan. Saturday in Old San Juan, Sunday on the Pork Highway with a glowing-bay paddle that night, Monday morning in El Yunque, then an evening flight to Dominica. No passport needed to land here, but bring it: the next three islands need it.</p>
- <div style="margin-top:12px"><span class="tag">Base · Condado, San Juan · Dec 18–21</span><span class="tag">Rental car · Dec 20–21</span></div>
- <figure class="ph wide" data-src="Old_San_Juan.jpg" style="margin-top:20px"></figure>
+<section class="isl" id="pr" style="--c:var(--pr);background:linear-gradient(160deg,#10303a,#0b2026)"><div class="ghost">PUERTO RICO</div><div class="wrap">
+ <div class="top rv">
+  <div><h2>Puerto Rico</h2><div class="dates">Fri Dec 18 – Sun Dec 20 · 2 nights · Condado</div>
+  <p>A quick weekend: lift Saturday morning, the Old San Juan forts and a street party at night, then roast pork in the mountains Sunday before the afternoon flight to Dominica.</p>
+  <span class="tag">No passport needed to land</span><span class="tag">Rental car Sunday only</span></div>
+  <figure class="ph wide" data-src="Old_San_Juan.jpg"></figure>
+ </div>
+ <div class="cards" id="prCards"></div>
 </div></section>
 
-<section class="band" id="dom" style="background:linear-gradient(135deg,#0d1f14,#24452e)"><div class="wrap">
- <h2>Dominica · Dec 21–24 · the Nature Island</h2>
- <p>The rawest island of the trip: volcanic, rainforest from the ridges to the sea, very few crowds. Two nights in Roseau for the Boiling Lake and the gorges, then one night in Calibishie, 20 minutes from the airport, for the 8 AM Christmas Eve flight. No Uber here: taxis and guides only, and the airport is a long, winding drive from Roseau.</p>
- <div style="margin-top:12px"><span class="tag">Roseau · Dec 21–23</span><span class="tag">Calibishie · Dec 23–24</span><span class="tag">Entry form ≤3 days before</span></div>
- <figure class="ph wide" data-src="Boiling_Lake.jpg" style="margin-top:20px"></figure>
- <div class="grid" id="domGrid"></div>
+<section class="isl" id="dm" style="--c:var(--dm);background:linear-gradient(160deg,#122a1b,#0b2026)"><div class="ghost">DOMINICA</div><div class="wrap">
+ <div class="top rv">
+  <div><h2>Dominica</h2><div class="dates">Sun Dec 20 – Tue Dec 22 · 2 nights · Roseau</div>
+  <p>Volcanic, rainforest from the ridges to the sea, and very few crowds. Monday is the Boiling Lake: a guided all-day hike to a flooded volcanic vent, then a swim through Titou Gorge on the way back.</p>
+  <span class="tag">ED card ≤3 days before (Dec 17+)</span><span class="tag">No Uber: taxis only</span></div>
+  <figure class="ph wide" data-src="Boiling_Lake.jpg"></figure>
+ </div>
+ <div class="cards" id="dmCards"></div>
+</div></section>
+
+<section class="isl" id="lc" style="--c:var(--lc);background:linear-gradient(160deg,#0f3442,#0b2026)"><div class="ghost">ST. LUCIA</div><div class="wrap">
+ <div class="top rv">
+  <div><h2>St. Lucia</h2><div class="dates">Tue Dec 22 – Sat Dec 26 · 4 nights · with family</div>
+  <p>Land in Castries at 8:45 AM on Tuesday and you have four days with family through Christmas. Your Boxing Day flight to Barbados leaves from the same airport.</p>
+  <span class="tag">Online entry form ≤3 days before (Dec 19+)</span><span class="tag">Lodging: family</span></div>
+  <figure class="ph wide" data-src="St_Lucia.jpg"></figure>
+ </div>
+ <div class="cards" id="lcCards"></div>
+</div></section>
+
+<section class="isl" id="bb" style="--c:var(--bb);background:linear-gradient(160deg,#3a1f1b,#0b2026)"><div class="ghost">BARBADOS</div><div class="wrap">
+ <div class="top rv">
+  <div><h2>Barbados</h2><div class="dates">Sat Dec 26 – Mon Dec 28 · 2 nights · with family</div>
+  <p>Boxing Day landing at 9:55 AM, Oistins that night, a heavy session and a long swim Sunday, then home Monday afternoon through Charlotte.</p>
+  <span class="tag">travelform.gov.bb opens 72 hrs before (Dec 23+)</span><span class="tag">Lodging: family</span></div>
+  <figure class="ph wide" data-src="Barbados.jpg"></figure>
+ </div>
+ <div class="cards" id="bbCards"></div>
 </div></section>
 
 <section id="stays"><div class="wrap">
- <h2>Stays</h2>
- <p class="lede">Both are real Airbnb listings. Nightly rates are holiday-week estimates with fees; check the live price on the listing.</p>
- <div class="grid" id="staysGrid"></div>
+ <div class="sh"><h2>Stays</h2><span>2 Airbnbs · family for the rest</span></div>
+ <div class="cards" id="stayCards"></div>
 </div></section>
 
 <section id="gyms" style="background:var(--bg2)"><div class="wrap">
- <h2>Gyms</h2>
- <figure class="ph wide" data-src="Gym.jpg"></figure>
- <p class="lede">Iron gyms only: barbells, racks and platforms, no boutique studios. Message ahead about drop-in fees; holiday hours change. Strength gyms are thin on these islands, so where one isn’t confirmed, it says so.</p>
- <div class="grid" id="gymGrid"></div>
+ <div class="sh"><h2>Gyms</h2><span>Iron only · Puerto Rico + Barbados</span></div>
+ <figure class="ph wide rv" data-src="Gym.jpg" style="margin-bottom:6px"></figure>
+ <div class="cards" id="gymCards"></div>
 </div></section>
 
-<section id="do"><div class="wrap">
- <h2>What you're doing</h2>
- <div class="grid" id="doGrid"></div>
- <div class="warn">Dominica: since 2025 the Boiling Lake hike is guide-only. Pay site fees in cash; a US$12 week pass covers repeat visits to the eco-sites.</div>
- <div class="warn">El Yunque: the La Mina, Big Tree and Baño de Oro trails are still listed as closed, and the peak trail only goes as far as Los Picachos. The PR-191 corridor needs no reservation — it's first-come — and everyone must be out by 5 PM.</div>
-</div></section>
-
-<section id="eat" style="background:var(--bg2)"><div class="wrap">
- <h2>Food</h2>
- <figure class="ph wide" data-src="Guavate.jpg"></figure>
- <p class="lede">December is lechón season in Puerto Rico. Eat local, eat often, eat at kiosks.</p>
- <div class="grid" id="eatGrid"></div>
-</div></section>
-
-<section class="band" id="lucia"><div class="wrap">
- <h2>St. Lucia · Dec 24–26 · with family</h2>
- <p>You land at George F. L. Charles (SLU) in Castries at 8:45 AM on Christmas Eve, and you leave from the same airport on Boxing Day morning. No cross-island drive needed.</p>
- <figure class="ph wide" data-src="St_Lucia.jpg" style="margin-top:18px"></figure>
- <div class="grid" id="luciaGrid"></div>
-</div></section>
-
-<section class="band" id="bim" style="background:linear-gradient(135deg,#132a1c,#2f5a3c)"><div class="wrap">
- <h2>Barbados · Dec 26–28 · with family</h2>
- <p>Boxing Day landing at 9:55 AM, two easy days, then a Monday afternoon flight home through Charlotte.</p>
- <figure class="ph wide" data-src="Barbados.jpg" style="margin-top:18px"></figure>
- <div class="grid" id="bimGrid"></div>
+<section id="eat"><div class="wrap">
+ <div class="sh"><h2>Food</h2><span>December is lechón season</span></div>
+ <figure class="ph wide rv" data-src="Guavate.jpg" style="margin-bottom:6px"></figure>
+ <div class="cards" id="eatCards"></div>
 </div></section>
 
 <style>
-table{width:100%;border-collapse:collapse}
-th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-size:14px;color:var(--muted);font-weight:600}
+#budget{background:var(--bg2)}
+.btop{display:grid;gap:30px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.btop{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:start}}
+.big{font-family:var(--hd);font-size:clamp(84px,15vw,180px);line-height:.85;color:var(--gold)}
+.bars{display:grid;gap:14px}
+.bar{display:grid;grid-template-columns:8.5em minmax(0,1fr) 4.5em;gap:12px;align-items:center;font-size:15px}
+.bar i{display:block;height:20px;border-radius:2px;background:var(--gold);transform-origin:left;transform:scaleX(0);transition:transform 1.1s ease}
+.rv.in .bar i{transform:scaleX(1)}
+.bar b{text-align:right;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;margin-top:36px}
+th,td{text-align:left;padding:11px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--muted);font-weight:600}
 td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-tfoot td{font-weight:700;font-size:18px;border-bottom:0}
-.bars{display:grid;gap:8px;margin:18px 0 24px}
-.bar{display:grid;grid-template-columns:9em minmax(0,1fr) 5em;gap:10px;align-items:center;font-size:14px}
-.bar i{display:block;height:14px;border-radius:3px;background:var(--sun)}
+tfoot td{font-weight:800;font-size:19px;border-bottom:0;color:var(--gold)}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--muted)}.stack td:empty{display:none}.stack tfoot td{padding-inline-start:0}}
+@media (prefers-reduced-motion:reduce){.bar i{transform:none}}
 </style>
 <section id="budget"><div class="wrap">
- <h2 id="budgetTitle">Budget</h2>
- <p class="lede">Flights are the biggest chunk: holiday week plus four island hops. St. Lucia and Barbados lodging is $0 since you're with family.</p>
- <div class="bars" id="bars"></div>
- <div class="scroll"><table class="stack"><thead><tr><th>Item</th><th>Category</th><th class="n">Est. US$</th></tr></thead><tbody id="btab"></tbody><tfoot><tr><td>Total</td><td></td><td class="n" id="btot"></td></tr></tfoot></table></div>
- <p class="est">All figures are estimates; car rental, Airbnb and airfares change with dates and demand.</p>
-</div></section>
-
-<style>
-#prep{background:var(--bg2)}
-.checks{list-style:none;padding:0;margin:0;display:grid;gap:8px}
-.checks label{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;min-height:44px}
-.checks input{width:20px;height:20px;accent-color:var(--sun);flex:none;margin-top:2px}
-.checks input:checked+span{text-decoration:line-through;color:var(--muted)}
-footer{background:#1A4A56;color:#e6f2f3;padding:28px 0;font-size:14px}
-</style>
-<section id="prep"><div class="wrap">
- <h2>Before you go</h2>
- <div class="grid">
-  <div><h3>Today &amp; tonight</h3><ul class="checks" id="ck1"></ul></div>
-  <div><h3>On the road</h3><ul class="checks" id="ck2"></ul></div>
+ <div class="btop rv">
+  <div><div class="sh" style="margin-bottom:10px"><h2>Budget</h2></div><div class="big" id="bigTotal">—</div><p class="lede">All-in for 11 days. Flights are the biggest piece: holiday week and four island hops. St. Lucia and Barbados lodging is $0 with family.</p></div>
+  <div class="bars" id="bars"></div>
  </div>
+ <div class="scroll"><table class="stack"><thead><tr><th>Item</th><th>Category</th><th class="n">US$</th></tr></thead><tbody id="btab"></tbody><tfoot><tr><td>Total</td><td></td><td class="n" id="btot"></td></tr></tfoot></table></div>
 </div></section>
 
-
-
-<footer><div class="wrap">Built for Marlon · trip plan v6 · Prices and schedules are estimates — confirm on the airline, Airbnb, NPS, El Yunque and Puerto Rico Ferry sites before paying for anything.</div></footer>
-
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <script>
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>'$'+n.toLocaleString('en-US');
 
-const legs=[
- {d:'Fri 18',r:'Dallas (DFW) → San Juan (SJU)',s:'American · nonstop · ~5:50 PM → ~12:30 AM Sat',p:360,b:['About 4 hr 40 min in the air; San Juan is 2 hours ahead of Dallas.','Uber from SJU to Condado is about 15 minutes.']},
- {d:'Mon 21',r:'San Juan (SJU) → Tortola (EIS)',s:'interCaribbean JY 513 · ~5:40 PM → ~6:20 PM',p:420,b:['Price shown covers both legs to Dominica on one interCaribbean ticket.','Small ATR turboprop: tight overhead bins, so pack one bag.']},
- {d:'Mon 21',r:'Tortola (EIS) → Dominica (DOM)',s:'interCaribbean JY 521 · ~7:30 PM → ~8:50 PM',p:0,b:['This leg only flies Mondays, Thursdays and Fridays, which is why Dominica starts on a Monday.','Douglas-Charles airport is on the northeast coast; Roseau is a 1–1.5 hr taxi.','Fill in the Dominica ED card at edcard.dominica.gov.dm, no more than 3 days before.']},
- {d:'Thu 24',r:'Dominica (DOM) → St. Lucia (SLU)',s:'interCaribbean JY 705 · 8:00 AM → 8:45 AM',p:230,b:['Lands at George F. L. Charles in Castries.','Fill in the St. Lucia online immigration form no more than 3 days before you arrive.']},
- {d:'Sat 26',r:'St. Lucia (SLU) → Barbados (BGI)',s:'interCaribbean JY 705 · 9:10 AM → 9:55 AM',p:210,b:['Same airport you landed at on the 24th.','Fill in the Barbados form at travelform.gov.bb; it opens 72 hours before you land.']},
- {d:'Mon 28',r:'Barbados (BGI) → Charlotte (CLT)',s:'American · daily nonstop · ~2:55 PM → ~7:05 PM',p:540,b:['Price shown covers both legs home on one ticket.','You clear US customs in Charlotte.']},
- {d:'Mon 28',r:'Charlotte (CLT) → Dallas (DFW)',s:'American · nonstop · evening, lands ~11 PM',p:0,b:['Home Monday night.']}
+// ribbon (nights per island)
+const R=[['Puerto Rico','PR','2 nights',2,'var(--pr)'],['Dominica','DOM','2 nights',2,'var(--dm)'],['St. Lucia','SLU','4 nights',4,'var(--lc)'],['Barbados','BGI','2 nights',2,'var(--bb)']];
+$('ribbon').innerHTML=R.map(r=>`<div style="flex:${r[3]};background:${r[4]}"><span class="l">${esc(r[0])}</span><span class="s">${esc(r[1])}</span><small>${esc(r[2])}</small></div>`).join('');
+
+// map grid
+$('grid').innerHTML=[...Array(11)].map((_,i)=>`<line x1="0" y1="${i*45}" x2="900" y2="${i*45}"/>`).join('')+[...Array(20)].map((_,i)=>`<line x1="${i*45}" y1="0" x2="${i*45}" y2="470"/>`).join('');
+document.querySelectorAll('.leg').forEach(p=>{if(!p.getAttribute('stroke-dasharray'))p.style.setProperty('--l',Math.ceil(p.getTotalLength()))});
+
+// flights
+const F=[
+ {d:'Fri Dec 18',a:'DFW',b:'SJU',who:'American · nonstop',t:'~5:50 PM → ~12:30 AM (Sat)',n:'About 4 hr 40 min. San Juan is 2 hours ahead of Dallas.',p:290,c:'var(--pr)'},
+ {d:'Sun Dec 20',a:'SJU',b:'DOM',who:'Contour Airlines · nonstop',t:'4:05 PM → 5:30 PM',n:'30-seat jet. Douglas-Charles airport is 1–1.5 hr by taxi from Roseau.',p:200,c:'var(--dm)'},
+ {d:'Tue Dec 22',a:'DOM',b:'SLU',who:'interCaribbean JY 705 · nonstop',t:'8:00 AM → 8:45 AM',n:'Small ATR turboprop: one carry-on. Lands in Castries.',p:250,c:'var(--lc)'},
+ {d:'Sat Dec 26',a:'SLU',b:'BGI',who:'interCaribbean JY 705 · nonstop',t:'9:10 AM → 9:55 AM',n:'Same Castries airport you landed at.',p:180,c:'var(--bb)'},
+ {d:'Mon Dec 28',a:'BGI',b:'CLT',who:'American · nonstop',t:'~2:55 PM → ~7:05 PM',n:'US customs in Charlotte. One ticket with the next flight.',p:520,c:'var(--bb)'},
+ {d:'Mon Dec 28',a:'CLT',b:'DFW',who:'American · nonstop',t:'Evening → ~11 PM',n:'Home Monday night.',p:0,c:'var(--bb)'}
 ];
-$('legs').innerHTML=legs.map(l=>`<details class="leg"><summary><span class="when">${esc(l.d)}</span><span class="rt">${esc(l.r)}<small>${esc(l.s)}</small></span><span class="price">${l.p?'$'+l.p:''}</span></summary><div class="body"><ul>${l.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></details>`).join('');
+$('passes').innerHTML=F.map(f=>`<div class="pass rv" style="--accent:${f.c}"><div class="m"><div class="row"><span class="ap">${f.a}</span><span class="ar"></span><span class="ap">${f.b}</span></div><div class="who">${esc(f.who)}</div><div class="t">${esc(f.t)}</div><div class="note">${esc(f.n)}</div></div><div class="r"><div class="d">${esc(f.d)}</div><div class="pr">${f.p?fmt(f.p):'incl.'}</div><div class="pl">${f.p?'one way':'with flight above'}</div></div></div>`).join('');
 
-const days=[
- {t:'Fri Dec 18',w:'Dallas → San Juan',s:[['Evening','Fly out','American DFW → SJU nonstop, ~5:50 PM.'],['~12:30 AM','Land in San Juan','Uber to Casa Lola in Condado (self check-in).']]},
- {t:'Sat Dec 19',w:'San Juan · Old San Juan',s:[['Morning','Lift','Powerhouse Gym San Juan (indoor floor plus outdoor iron yard), or OPEX San Juan in Santurce for a powerlifting drop-in.'],['Lunch','Condado Lagoon path','Walk or run the waterfront toward Old San Juan.'],['Afternoon','The forts','Castillo San Cristóbal, then El Morro. One $10 ticket covers both; open 9 AM–6 PM.'],['Sunset','El Morro lawn','Watch the sun drop over the Atlantic.'],['Night','La Placita de Santurce','Saturday night the market square turns into a street party.']]},
- {t:'Sun Dec 20',w:'Pork Highway · Bio bay',s:[['8 AM','Pick up rental car','Get the AutoExpreso toll tag included.'],['Before noon','Ruta del Lechón','Route 184 in Guavate, Cayey (~45 min). Live music on weekends. Los Pinos, El Mojito, Los Amigos.'],['Afternoon','Back to Condado','Rest, swim at La Playita del Condado.'],['~6 PM','Bio bay, Fajardo','Drive ~1 hr to Kayak Village, Las Croabas. Guided paddle into Laguna Grande, ~$65–85. Drive back after.']]},
- {t:'Mon Dec 21',w:'El Yunque → Dominica',s:[['8 AM','El Yunque, PR-191','First-come, no reservation. Yokahú Tower, La Coca Falls, Angelito Trail.'],['Lunch','Kioskos de Luquillo','Beach food stalls on PR-3.'],['~3:30 PM','Return car at SJU','~45 min drive back.'],['5:40 PM','SJU → Tortola → Dominica','interCaribbean, land ~8:50 PM. Taxi to Roseau (~1–1.5 hr).']]},
- {t:'Tue Dec 22',w:'Dominica · Boiling Lake',s:[['7 AM','Boiling Lake hike','Guide-only, ~6–8 hrs round trip, about 8 miles through the Valley of Desolation to the world’s second-largest boiling lake. This is leg day.'],['Afternoon','Titou Gorge','Swim through the narrow volcanic canyon at Laudat, right by the trailhead.'],['Evening','Roseau','Dinner and an early night.']]},
- {t:'Wed Dec 23',w:'Waterfalls → Calibishie',s:[['Morning','Champagne Reef','Snorkel through warm bubbles rising from volcanic vents.'],['Late morning','Trafalgar Falls','Twin falls 5 miles east of Roseau; warm springs at the base. Open 8 AM–4 PM.'],['Afternoon','Taxi to Calibishie','Northeast coast, near the airport. Beach at Hodges Bay.'],['Night','Early bed','Flight is at 8 AM.']]},
- {t:'Thu Dec 24',w:'Dominica → St. Lucia',s:[['~6:30 AM','At DOM','~20 min from Calibishie.'],['8:00 AM','DOM → SLU','interCaribbean, land 8:45 AM in Castries. Family pickup. Christmas Eve begins.']]},
- {t:'Fri Dec 25',w:'St. Lucia · Christmas',s:[['All day','With family','Sunrise run or beach swim if you want to move.']]},
- {t:'Sat Dec 26',w:'St. Lucia → Barbados',s:[['~8 AM','At SLU','Same Castries airport.'],['9:10 AM','SLU → BGI','Land 9:55 AM. Boxing Day with family.'],['Night','Oistins Fish Fry','Saturday-night fish fry on the south coast.']]},
- {t:'Sun Dec 27',w:'Barbados',s:[['Morning','Lift','Valley Fitness Gym, St. George, if family can drop you.'],['Afternoon','Carlisle Bay','Calm, clear water by Bridgetown.']]},
- {t:'Mon Dec 28',w:'Barbados → home',s:[['~12:30 PM','At BGI airport','Grantley Adams.'],['~2:55 PM','BGI → Charlotte','Clear US customs in Charlotte.'],['~11 PM','Land DFW','Home.']]}
+// days
+const D=[
+ {n:'18',w:'Fri',i:'Puerto Rico',c:'var(--pr)',t:'Fly out',s:[['5:50 PM','DFW → SJU, American nonstop.'],['12:30 AM','Land. Uber to Condado, 15 min.']]},
+ {n:'19',w:'Sat',i:'Puerto Rico',c:'var(--pr)',t:'Old San Juan',s:[['Morning','Lift at Powerhouse Gym San Juan or OPEX in Santurce.'],['Afternoon','Castillo San Cristóbal + El Morro. $10 covers both.'],['Sunset','El Morro lawn over the Atlantic.'],['Night','La Placita de Santurce street party.']]},
+ {n:'20',w:'Sun',i:'Puerto Rico → Dominica',c:'var(--dm)',t:'Pork Highway, then fly',s:[['8 AM','Pick up rental car.'],['10:30 AM','Guavate, Route 184: lechón and live music.'],['2 PM','Return car at SJU.'],['4:05 PM','SJU → DOM, Contour. Taxi to Roseau.']]},
+ {n:'21',w:'Mon',i:'Dominica',c:'var(--dm)',t:'Boiling Lake',s:[['7 AM','Guided hike: 6–8 hrs, ~8 miles, Valley of Desolation.'],['Afternoon','Swim through Titou Gorge by the trailhead.'],['Night','Early bed. Taxi at 6 AM.']]},
+ {n:'22',w:'Tue',i:'Dominica → St. Lucia',c:'var(--lc)',t:'Fly to family',s:[['6 AM','Taxi Roseau → DOM.'],['8:00 AM','DOM → SLU, land 8:45 AM in Castries.'],['Rest of day','Family.']]},
+ {n:'23',w:'Wed',i:'St. Lucia',c:'var(--lc)',t:'Family day',s:[['All day','With family. Pigeon Island or Reduit Beach if you want to move.']]},
+ {n:'24',w:'Thu',i:'St. Lucia',c:'var(--lc)',t:'Christmas Eve',s:[['All day','With family.']]},
+ {n:'25',w:'Fri',i:'St. Lucia',c:'var(--lc)',t:'Christmas',s:[['All day','With family. Sunrise run or a swim.']]},
+ {n:'26',w:'Sat',i:'St. Lucia → Barbados',c:'var(--bb)',t:'Boxing Day hop',s:[['8 AM','At SLU airport.'],['9:10 AM','SLU → BGI, land 9:55 AM.'],['Night','Oistins Fish Fry.']]},
+ {n:'27',w:'Sun',i:'Barbados',c:'var(--bb)',t:'Lift + swim',s:[['Morning','Valley Fitness Gym, St. George.'],['Afternoon','Carlisle Bay.']]},
+ {n:'28',w:'Mon',i:'Barbados → Dallas',c:'var(--bb)',t:'Home',s:[['12:30 PM','At BGI airport.'],['2:55 PM','BGI → CLT → DFW.'],['~11 PM','Land in Dallas.']]}
 ];
-const tabs=$('tabs'),view=$('dayview');
-function show(i){
- [...tabs.children].forEach((b,j)=>b.setAttribute('aria-selected',j===i));
- const d=days[i];
- view.innerHTML=`<h3>${esc(d.t)}</h3><div class="where">${esc(d.w)}</div><ul class="stops">${d.s.map(s=>`<li><b>${esc(s[0])}</b><div><span><strong>${esc(s[1])}</strong></span><em>${esc(s[2])}</em></div></li>`).join('')}</ul>`;
- try{localStorage.setItem('ir-day',i)}catch(e){}
-}
-tabs.innerHTML=days.map((d,i)=>`<button role="tab" id="tab${i}">${esc(d.t.replace('Dec ',''))}</button>`).join('');
-[...tabs.children].forEach((b,i)=>b.addEventListener('click',()=>show(i)));
-tabs.addEventListener('keydown',e=>{const c=[...tabs.children].findIndex(b=>b.getAttribute('aria-selected')==='true');let n=c;if(e.key==='ArrowRight')n=Math.min(days.length-1,c+1);else if(e.key==='ArrowLeft')n=Math.max(0,c-1);else return;show(n);tabs.children[n].focus();tabs.children[n].scrollIntoView({block:'nearest',inline:'nearest'})});
-let start=0;try{start=+localStorage.getItem('ir-day')||0}catch(e){}
-show(Math.min(start,days.length-1));
+const strip=$('strip');
+strip.innerHTML=D.map(d=>`<article class="day" style="--c:${d.c}"><div class="dn"><b>${d.n}</b><span>${esc(d.w)} · Dec<br>${esc(d.i)}</span></div><h3>${esc(d.t)}</h3><ul>${d.s.map(x=>`<li><i>${esc(x[0])}</i><span>${esc(x[1])}</span></li>`).join('')}</ul></article>`).join('');
+const step=dir=>{const w=strip.firstElementChild.getBoundingClientRect().width+16;strip.scrollBy({left:dir*w,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+$('prev').addEventListener('click',()=>step(-1));$('next').addEventListener('click',()=>step(1));
+strip.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
 
-const card=(h,meta,body,link,lt,img)=>`<div class="card">${img?`<figure class="ph" data-src="${esc(img)}"></figure>`:''}<h3>${esc(h)}</h3>${meta?`<div>${meta.map(m=>`<span class="tag">${esc(m)}</span>`).join('')}</div>`:''}<p style="margin:8px 0">${esc(body)}</p>${link?`<a href="${esc(link)}">${esc(lt||'Open listing')}</a>`:''}</div>`;
-
-$('staysGrid').innerHTML=[
- card('Casa Lola · Trendy Ocean View Studio',['Condado','Dec 18–21 · 3 nights','~$750 all-in'],'Studio with a private 20th-floor ocean-view balcony on Ashford Avenue. About a 10-minute walk to Ocean Park Beach; Old San Juan is a 5-minute drive.','https://www.airbnb.com/rooms/13247399','','Casa_Lola.jpg'),
- card('5 Mins from the City, Ocean View',['Roseau, Dominica','Dec 21–23 · 2 nights','~$220 all-in'],'Superhost two-bedroom apartment with an ocean view, five minutes from Roseau. Close to the Boiling Lake and Titou Gorge trailheads in the Roseau Valley.','https://www.airbnb.com/rooms/1031452165527640949','','Roseau_Stay.jpg'),
- card('Tiny House Near the Sea',['Calibishie, Dominica','Dec 23–24 · 1 night','~$100 all-in'],'Small cabin in a quiet fishing village on the northeast coast, close to the airport for the 8 AM flight. Guests rate the location highly.','https://www.airbnb.com/rooms/7154996','','Calibishie_Stay.jpg')
+// cards
+const card=(h,tags,body,img)=>`<div class="card rv">${img?`<figure class="ph" data-src="${esc(img)}"></figure>`:''}<h3>${esc(h)}</h3>${tags.length?`<div>${tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>`:''}<p>${esc(body)}</p></div>`;
+$('prCards').innerHTML=[
+ card('Old San Juan forts',['Sat','$10 · 9 AM–6 PM'],'Castillo San Cristóbal and El Morro, the 16th-century fortress at the mouth of San Juan Bay. Give it 2–3 hours, then stay on the lawn for sunset.','El_Morro.jpg'),
+ card('Ruta del Lechón',['Sun','Cash'],'Route 184 in Guavate, Cayey, about 45 minutes south. Open-air lechoneras roast whole pigs; Sunday brings live salsa. Los Pinos, El Mojito, Los Amigos.','Lechon.jpg'),
+ card('La Placita de Santurce',['Sat night'],'A produce market by day that becomes the city’s biggest street party after dark.','')
+].join('');
+$('dmCards').innerHTML=[
+ card('Boiling Lake',['Mon','Guide required'],'About 8 miles round trip through rainforest and the steaming Valley of Desolation to a flooded volcanic vent. Guide-only since 2025; book through the Roseau host. Budget 6–8 hours.',''),
+ card('Titou Gorge',['Mon afternoon','Site pass'],'A narrow volcanic canyon you swim through to a hidden waterfall, right by the Boiling Lake trailhead in Laudat.','Titou_Gorge.jpg'),
+ card('Getting around',['Taxi'],'Airport to Roseau is a fixed government fare of EC$200 (about US$74) for the car. Book the 6 AM Tuesday ride the night before.','')
+].join('');
+$('lcCards').innerHTML=[
+ card('Christmas with family',['Dec 22–26'],'Four nights, no fixed plan. If you want to get out: Pigeon Island for the view, Reduit Beach for a swim, or the Pitons on the west coast.',''),
+ card('Boxing Day morning',['Sat Dec 26'],'The Barbados flight leaves Castries at 9:10 AM. Small airport; be there by 8.','')
+].join('');
+$('bbCards').innerHTML=[
+ card('Oistins Fish Fry',['Sat Dec 26'],'The south-coast Friday and Saturday night ritual: grilled fish, macaroni pie, music.',''),
+ card('Carlisle Bay',['Sun Dec 27'],'Calm, clear water by Bridgetown. A long swim on the last full day.','')
+].join('');
+$('stayCards').innerHTML=[
+ card('Casa Lola · Ocean View Studio',['Condado, San Juan','Dec 18–20 · 2 nights'],'Studio with a private 20th-floor balcony over the Atlantic on Ashford Avenue. Ten minutes on foot to Ocean Park Beach, five minutes by car to Old San Juan, 15 from the airport.','Casa_Lola.jpg'),
+ card('Ocean View Apartment',['Roseau, Dominica','Dec 20–22 · 2 nights'],'Superhost two-bedroom five minutes from Roseau, close to the Boiling Lake and Titou Gorge trailheads in the Roseau Valley.','Roseau_Stay.jpg'),
+ card('Family',['St. Lucia + Barbados','Dec 22–28'],'Six nights with family across the last two islands.','')
+].join('');
+$('gymCards').innerHTML=[
+ card('Powerhouse Gym San Juan',['Puerto Rico'],'Indoor floor plus an outdoor iron yard. The best heavy session in the city.',''),
+ card('OPEX San Juan',['Puerto Rico · Santurce'],'Coached strength gym that takes powerlifting and Olympic lifting drop-ins.',''),
+ card('Valley Fitness Gym',['Barbados · St. George'],'Has hosted Barbados Powerlifting & Strength Association meets. Inland; get a ride.','')
+].join('');
+$('eatCards').innerHTML=[
+ card('Lechón in Guavate',['Puerto Rico · Sun'],'Crackling-skinned roast pork, arroz con gandules, yuca, morcilla, eaten to live salsa.',''),
+ card('La Placita',['Puerto Rico · Sat'],'Bars and kitchens around the market square; tostones, mofongo, frituras.',''),
+ card('Creole in Roseau',['Dominica'],'Callaloo soup, saltfish and bakes, fresh juice. Pack lunch for the Boiling Lake.',''),
+ card('Oistins',['Barbados · Sat'],'Grilled flying fish and macaroni pie.','')
 ].join('');
 
-$('gymGrid').innerHTML=[
- card('Powerhouse Gym San Juan',['San Juan','Indoor + outdoor iron'],'Indoor floor plus an outdoor lifting yard; the outdoor gear is weathered from the elements. Best pick for a heavy session in the city.'),
- card('OPEX San Juan',['Santurce','Drop-ins'],'Coached strength gym in Santurce. Visiting lifters report being welcomed for powerlifting and Olympic lifting drop-ins.','https://www.opexsj.com/','Website'),
- card('Powerhouse Gym Bayamón',['Bayamón · 24/7'],'24-hour access, about 20 minutes from Condado. Backup for a late-night session.'),
- card('Valley Fitness Gym',['Barbados · St. George'],'Has hosted Barbados Powerlifting & Strength Association strongman meets. Inland, so ask family for a ride.'),
- card('Dominica',['Not confirmed'],'No dedicated powerlifting gym turned up. The Boiling Lake hike is the training day: 6–8 hours of climbing.'),
- card('St. Lucia',['Not confirmed'],'No dedicated powerlifting gym turned up. Independent gyms cluster in Castries and Rodney Bay; ask family which one has racks and platforms, or take Christmas as a rest day.')
-].join('');
+// budget
+const B=[
+ ['Flight DFW → SJU','Flights',290],['Flight SJU → DOM','Flights',200],['Flight DOM → SLU','Flights',250],['Flight SLU → BGI','Flights',180],['Flights BGI → CLT → DFW','Flights',520],
+ ['Casa Lola, 2 nights','Lodging',500],['Roseau apartment, 2 nights','Lodging',220],
+ ['Rental car Sunday + gas + tolls','Getting around',90],['Ubers in San Juan','Getting around',40],['Dominica airport taxis, both ways','Getting around',150],
+ ['Forts','Activities',10],['Boiling Lake guide + site passes','Activities',125],['Gym drop-ins','Activities',40],
+ ['Food, Puerto Rico + Dominica','Food & spending',250],['Spending money, St. Lucia + Barbados','Food & spending',300]
+];
+const tot=B.reduce((a,b)=>a+b[2],0);
+$('btab').innerHTML=B.map(b=>`<tr><td>${esc(b[0])}</td><td>${esc(b[1])}</td><td class="n">${fmt(b[2])}</td></tr>`).join('');
+$('btot').textContent=fmt(tot);$('bigTotal').textContent=fmt(tot);
+$('heroTotal').textContent='$'+(tot/1000).toFixed(1)+'k';
+const cats={};B.forEach(b=>cats[b[1]]=(cats[b[1]]||0)+b[2]);
+const mx=Math.max(...Object.values(cats));
+$('bars').innerHTML=Object.entries(cats).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="bar"><span>${esc(k)}</span><i style="width:${(v/mx*100).toFixed(1)}%"></i><b>${fmt(v)}</b></div>`).join('');
+document.querySelector('#flights .sh span').textContent='6 flights · '+fmt(F.reduce((a,f)=>a+f.p,0));
 
-$('doGrid').innerHTML=[
- card('Old San Juan forts',['$10 covers both','9 AM–6 PM'],'Castillo San Cristóbal and El Morro, the 16th-century fortress at the mouth of San Juan Bay. Give it 2–3 hours.','https://www.nps.gov/saju/planyourvisit/index.htm','NPS info','El_Morro.jpg'),
- card('Ruta del Lechón, Guavate',['Sunday','Cash'],'A stretch of Route 184 in the Cayey mountains lined with open-air lechoneras slow-roasting whole pigs. Get there before noon, when the live music is going.','','','Lechon.jpg'),
- card('Bio bay kayak, Laguna Grande',['~$65–85','Sunday night'],'Guided night paddle through a mangrove channel into a lagoon where every stroke lights up blue-green. Launches from Kayak Village in Las Croabas, Fajardo.','','','Bio_Bay.jpg'),
- card('El Yunque rainforest',['First-come','Out by 5 PM'],'The only tropical rainforest in the US National Forest system. Drive PR-191 North: Yokahú Tower, La Coca Falls, Angelito Trail.','https://www.fs.usda.gov/r08/elyunque','Conditions','El_Yunque.jpg')
-].join('');
-$('domGrid').innerHTML=[
- card('Boiling Lake',['Guide required','~$75–130'],'6–8 hour round trip, about 8 miles through rainforest and the steaming Valley of Desolation to a flooded volcanic vent. Book the guide through your Airbnb host.','','',''),
- card('Titou Gorge',['Laudat','Site pass'],'A narrow volcanic canyon you swim through to a hidden waterfall; a Pirates of the Caribbean scene was filmed here.','','','Titou_Gorge.jpg'),
- card('Trafalgar Falls',['8 AM–4 PM','Site pass'],'Twin waterfalls about 5 miles east of Roseau, with warm mineral water at the base of the taller fall.','https://sitepass.forestry.gov.dm/','Site passes','Trafalgar_Falls.jpg'),
- card('Champagne Reef',['Snorkel'],'Warm bubbles rise from volcanic vents on the seafloor while reef fish swim through them.')
-].join('');
-
-$('eatGrid').innerHTML=[
- card('Lechón in Guavate',['Sun Dec 20'],'Crispy-skinned roast pork with arroz con gandules, yuca and morcilla, eaten off plastic plates to live salsa.'),
- card('La Placita de Santurce',['Sat Dec 19'],'A daytime produce market that becomes San Juan’s biggest street party after dark. Bars and kitchens ring the square.'),
- card('Kioskos de Luquillo',['Mon Dec 21 lunch'],'A long row of beachside food stalls: alcapurrias, bacalaítos, mofongo, cold drinks.'),
- card('Dominica Creole',['Dec 21–23'],'Callaloo soup, saltfish and bakes, fresh juices; a packed lunch from Roseau for the Boiling Lake day.'),
- card('Oistins Fish Fry, Barbados',['Sat Dec 26'],'Grilled flying fish, macaroni pie and music on the south coast.')
-].join('');
-
-$('luciaGrid').innerHTML=[
- card('Entry form',['Before you land'],'Fill in the St. Lucia online immigration form no more than 3 days before arrival, so on Dec 21 or later. Show the receipt at immigration.','https://www.stlucia.org/en/entry','Form info'),
- card('If family is up for it',['Optional'],'The Pitons and Sulphur Springs around Soufrière are on the west coast, between the two airports. Gros Islet in the north is known for its Friday-night street party.'),
- card('Dec 26 morning',['Same airport'],'The flight to Barbados leaves Castries at 9:10 AM, the airport you landed at. Get there by 8.')
-].join('');
-
-$('bimGrid').innerHTML=[
- card('Entry form',['72 hours before'],'Fill in the Barbados online immigration and customs form at travelform.gov.bb — it opens 72 hours before arrival, so Dec 23 or later. Save both receipts on your phone.','https://www.visitbarbados.org/online-ed-card','Official info'),
- card('Oistins Fish Fry',['Sat Dec 26'],'The south-coast fish fry is a Friday and Saturday night ritual: grilled flying fish, macaroni pie, music.'),
- card('Carlisle Bay',['Sun Dec 27'],'Calm, clear water by Bridgetown. Good for a long swim on your last full day.')
-].join('');
-
+// photo slots
 const ME='a Black man in his early 30s with a short fade and trimmed beard, athletic build';
 const P={
-'photo.jpg':['Hero',`Cinematic travel photo of ${ME}, wearing an open linen shirt and black shorts, standing on the stone ramparts of El Morro in Old San Juan at golden hour, Atlantic Ocean behind him, wind in his shirt, looking out to sea. Shot on 35mm, warm low sun, deep teal water, gold highlights. 16:10.`],
-'route-map.png':['Route map','Clean illustrated travel route map on a deep teal ocean background showing Texas, the Carolinas and the Eastern Caribbean. Gold flight path: Dallas (DFW) to San Juan, Puerto Rico; San Juan to Tortola (EIS); Tortola to Dominica (DOM); Dominica to St. Lucia (SLU); St. Lucia to Barbados (BGI). Green dashed return path Barbados to Charlotte (CLT) to Dallas. Sand-coloured land, small airport code labels only. Minimal, masculine, flat vector style. 21:9.'],
-'Old_San_Juan.jpg':['Old San Juan','Wide cinematic photo of a blue cobblestone street in Old San Juan, Puerto Rico, with colourful colonial buildings, wrought-iron balconies and Christmas lights strung overhead at dusk. A lone man walks away from camera in the distance. 21:9.'],
-'Casa_Lola.jpg':['Casa Lola stay','Interior photo of a modern ocean-view studio apartment on a 20th floor in Condado, San Juan: clean white walls, bed, balcony doors open to the Atlantic at sunrise. Natural light, real-estate photography. 16:9.'],
-'El_Morro.jpg':['El Morro','Aerial drone photo of Castillo San Felipe del Morro in Old San Juan: stone fortress walls, green lawn, Atlantic surf, golden hour. 16:9.'],
+'photo.jpg':['Hero',`Cinematic travel portrait of ${ME}, wearing an open linen shirt and black shorts, standing on the stone ramparts of El Morro in Old San Juan at golden hour, Atlantic Ocean behind him, wind in his shirt, looking out to sea. Shot on 35mm, warm low sun, deep teal water, gold highlights. Vertical 4:5.`],
+'route-map.png':['Route map','Clean illustrated travel route map on a deep teal ocean background showing Texas, the Carolinas and the Eastern Caribbean. Gold flight path: Dallas (DFW) to San Juan, Puerto Rico (SJU); San Juan to Dominica (DOM); Dominica to St. Lucia (SLU); St. Lucia to Barbados (BGI). Coral dashed return path Barbados to Charlotte (CLT) to Dallas. Sand-coloured land, small airport code labels only. Minimal, masculine, flat vector style. 21:9.'],
+'Old_San_Juan.jpg':['Old San Juan','Wide cinematic photo of a blue cobblestone street in Old San Juan, Puerto Rico, colourful colonial buildings, wrought-iron balconies and Christmas lights strung overhead at dusk. No people. 21:9.'],
+'El_Morro.jpg':['El Morro','Aerial drone photo of Castillo San Felipe del Morro in Old San Juan: stone fortress walls, green lawn, Atlantic surf, golden hour. No people. 16:9.'],
 'Lechon.jpg':['Guavate lechón','Close-up food photo at an open-air lechonera in Guavate, Puerto Rico: whole roast pig with crackling skin on a spit, plates of arroz con gandules and tostones, smoke in the air, mountain greenery behind. 16:9.'],
-'Guavate.jpg':['Pork Highway','Wide photo of the Ruta del Lechón in Guavate, Puerto Rico on a Sunday: roadside lechoneras, live salsa band, people eating at plastic tables, green mountains. Documentary style. 21:9.'],
-'Bio_Bay.jpg':['Bio bay','Night photo of a kayak gliding through Laguna Grande bioluminescent lagoon in Fajardo, Puerto Rico: paddle strokes glowing electric blue-green, mangroves silhouetted, stars overhead. Long exposure. 16:9.'],
-'El_Yunque.jpg':['El Yunque',`${ME} standing on the Yokahú Tower lookout in El Yunque rainforest, Puerto Rico, misty green mountains rolling to the ocean behind him. Hiking clothes, backpack. Cinematic, 16:9.`],
-'Gym.jpg':['Gym',`${ME} locking out a heavy barbell deadlift in a gritty outdoor iron yard in San Juan, Puerto Rico: weathered squat racks, steel plates, rubber platform, palm trees and morning sun behind. Chalk, sweat, focused. 21:9.`],
-'Boiling_Lake.jpg':['Boiling Lake',`${ME} in hiking gear standing on the crater rim above Dominica's Boiling Lake: a grey-blue lake churning and steaming inside a volcanic crater, clouds of white vapour rising, green cloud-forest ridges all around. Epic scale, cinematic. 21:9.`],
-'Titou_Gorge.jpg':['Titou Gorge','Photo from inside Titou Gorge, Dominica: a narrow volcanic canyon with moss-covered black rock walls, sunlight filtering down from the forest canopy onto clear green water, a swimmer heading toward a small waterfall at the end. 16:9.'],
-'Trafalgar_Falls.jpg':['Trafalgar Falls','Wide photo of Trafalgar Falls in Dominica: two tall waterfalls side by side pouring down a green rainforest cliff into a boulder-filled pool, mist in the air. 16:9.'],
+'Guavate.jpg':['Pork Highway','Wide photo of the Ruta del Lechón in Guavate, Puerto Rico on a Sunday: roadside lechoneras with smoke rising, empty plastic tables, a small stage with instruments, green mountains. No people. 21:9.'],
+'Boiling_Lake.jpg':['Boiling Lake',"Dominica's Boiling Lake seen from the crater rim: a grey-blue lake churning and steaming inside a volcanic crater, clouds of white vapour rising, green cloud-forest ridges all around. No people. Epic scale, cinematic. 21:9."],
+'Titou_Gorge.jpg':['Titou Gorge','Photo from inside Titou Gorge, Dominica: a narrow volcanic canyon with moss-covered black rock walls, sunlight filtering down from the forest canopy onto clear green water, a small waterfall at the far end. No people. 16:9.'],
+'Casa_Lola.jpg':['Casa Lola stay','Interior photo of a modern ocean-view studio apartment on a 20th floor in Condado, San Juan: clean white walls, bed, balcony doors open to the Atlantic at sunrise. Natural light, real-estate photography. 16:9.'],
 'Roseau_Stay.jpg':['Roseau stay','Balcony view from a hillside apartment just outside Roseau, Dominica: rooftops of the small capital, the Caribbean Sea, green mountains, late afternoon light. 16:9.'],
-'Calibishie_Stay.jpg':['Calibishie stay','A small wooden Caribbean cabin painted in bright colours a short walk from a calm beach in Calibishie, Dominica, coconut palms, red rocks along the shore, morning light. 16:9.'],
+'Gym.jpg':['Gym','Empty gritty outdoor iron yard in San Juan, Puerto Rico at sunrise: a loaded barbell on a rubber deadlift platform, weathered squat racks, stacked steel plates, chalk dust on the floor, palm trees behind. No people. Moody, 21:9.'],
 'St_Lucia.jpg':['St. Lucia','Wide cinematic photo of the Pitons in St. Lucia from the water at sunset: two green volcanic peaks, calm sea, a small boat. 21:9.'],
-'Barbados.jpg':['Barbados','Wide photo of Carlisle Bay, Barbados: clear turquoise water, white sand, fishing boats anchored, Bridgetown in the distance, midday sun. 21:9.']
+'Barbados.jpg':['Barbados','Wide photo of Carlisle Bay, Barbados: clear turquoise water, white sand, fishing boats anchored, Bridgetown in the distance, midday sun. No people. 21:9.']
 };
 document.querySelectorAll('figure.ph').forEach(f=>{
  const src=f.dataset.src,meta=P[src]||[src,''];
  const im=new Image();im.alt=meta[0];
  im.onload=()=>{f.innerHTML='';f.append(im)};
- im.onerror=()=>{f.innerHTML=`<div class="phx" style="justify-content:center;align-items:center;text-align:center"><b>${esc(meta[0])}</b><p>Photo slot · ${esc(src)}</p></div>`};
+ im.onerror=()=>{f.innerHTML=`<div class="phx"><div><b>${esc(meta[0])}</b>${esc(src)}</div></div>`};
  im.src=src;
 });
-document.addEventListener('click',async e=>{const b=e.target.closest('.cp');if(!b)return;try{await navigator.clipboard.writeText(P[b.dataset.k][1]);b.textContent='Copied'}catch(x){b.textContent='Copy failed — select the text'}setTimeout(()=>b.textContent='Copy prompt',1600)});
 
-const B=[
- ['Flight DFW → SJU','Flights',360],['Flights SJU → EIS → DOM','Flights',420],['Flight DOM → SLU','Flights',230],['Flight SLU → BGI','Flights',210],['Flights BGI → CLT → DFW','Flights',540],
- ['Casa Lola, 3 nights','Lodging',750],['Roseau apartment, 2 nights','Lodging',220],['Calibishie cabin, 1 night','Lodging',100],
- ['Rental car, 2 days + gas + tolls','Getting around',170],['Ubers in San Juan','Getting around',50],['Dominica taxis (airport, Calibishie)','Getting around',185],
- ['Forts, bio bay, El Yunque','Activities',105],['Boiling Lake guide, site passes, snorkel','Activities',180],['Gym drop-ins','Activities',40],
- ['Food in Puerto Rico + Dominica, 6 days','Food',350],['Spending money, St. Lucia + Barbados','Food',250]
-];
-const tot=B.reduce((a,b)=>a+b[2],0);
-const fmt=n=>'$'+n.toLocaleString('en-US');
-$('btab').innerHTML=B.map(b=>`<tr><td>${esc(b[0])}</td><td>${esc(b[1])}</td><td class="n">${fmt(b[2])}</td></tr>`).join('');
-$('btot').textContent=fmt(tot);
-$('heroTotal').textContent='$'+(Math.round(tot/100)/10).toFixed(1)+'k';
-$('budgetTitle').textContent='Budget: about '+fmt(Math.round(tot/50)*50)+' all-in';
-const cats={};B.forEach(b=>cats[b[1]]=(cats[b[1]]||0)+b[2]);
-const mx=Math.max(...Object.values(cats));
-$('bars').innerHTML=Object.entries(cats).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="bar"><span>${esc(k)}</span><i style="width:${(v/mx*100).toFixed(1)}%"></i><span style="text-align:right">${fmt(v)}</span></div>`).join('');
-
-const C1=['Passport packed (Dominica, St. Lucia and Barbados all need it)','Driver’s license + credit card for the rental car','Airbnb check-in codes saved offline','Bio bay tour booked for Sun Dec 20','Boiling Lake guide booked for Tue Dec 22 (ask the Roseau host)','Cash in small bills: lechoneras, Dominica site passes, taxis','Hiking shoes you don’t mind wrecking, quick-dry clothes','Gym bag, reef-safe sunscreen','One carry-on that fits a small turboprop','Gifts for family'];
-const C2=['Dominica ED card at edcard.dominica.gov.dm (Dec 18 or later)','Airport taxi in Dominica arranged for the 8:50 PM landing','St. Lucia online form (Dec 21 or later)','Barbados travelform.gov.bb form (Dec 23 or later)','Taxi Calibishie → airport at 6 AM on Dec 24','Return car to SJU by 3:30 PM on Dec 21'];
-let saved={};try{saved=JSON.parse(localStorage.getItem('ir-checks')||'{}')}catch(e){}
-const ck=(arr,p)=>arr.map((t,i)=>`<li><label><input type="checkbox" id="${p}${i}" ${saved[p+i]?'checked':''}><span>${esc(t)}</span></label></li>`).join('');
-$('ck1').innerHTML=ck(C1,'a');$('ck2').innerHTML=ck(C2,'b');
-document.addEventListener('change',e=>{if(e.target.type!=='checkbox')return;saved[e.target.id]=e.target.checked;try{localStorage.setItem('ir-checks',JSON.stringify(saved))}catch(x){}});
+// reveal on scroll
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15}):null;
+document.querySelectorAll('.rv').forEach(el=>io?io.observe(el):el.classList.add('in'));
 }
 </script>
 </body>
